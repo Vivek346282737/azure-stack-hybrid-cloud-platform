@@ -8,14 +8,14 @@
 
 Azure Stack-oriented hybrid infrastructure architecture and automation project using a safe paper-trading application as the demonstration workload.
 
-## What this project demonstrates
+## Project contents
 
-- Azure Stack Hub-oriented hybrid cloud and Technology Architecture design.
-- Terraform + ARM Infrastructure as Code for VNet, subnet, NSG, NIC, public IP, and VM resources.
-- PowerShell administration automation and Linux/Bash administration tooling.
-- Local monitoring and health API with actual host metrics.
-- Backup/recovery, security/governance, troubleshooting, and CI/CD validation.
-- A paper-trading workload kept safe and separate from the platform identity.
+- Azure Stack Hub-oriented ARM and Terraform resource definitions.
+- VNet, subnet, NSG, NIC, public IP, and Linux VM configuration.
+- PowerShell and Bash administration scripts.
+- Local monitoring and health API.
+- Backup/recovery scripts, security documentation, and CI validation.
+- A paper-trading application workload.
 
 ## Overview
 
@@ -90,14 +90,14 @@ The project uses Pandas less than 3.0 and NumPy less than 2.3 for reproducible W
 
 ## Validation evidence
 
-- Python: 17 tests passed.
-- Python compilation: passed.
-- Windows 11 PowerShell health checks: passed for OS, disk, Event Log, and Firewall.
-- Backup and restoration: passed locally using temporary validation storage.
-- Monitoring: /api/health returned actual memory/disk metrics and paper-trading status.
-- ARM: five-resource structure validated locally.
-- Terraform 1.17.3 with AzureRM 3.117.1: fmt-check, init-backend=false, and validate passed.
-- Azure CLI 2.94.1: verified without az login.
+- Python: 17 tests passed in the current local run.
+- Python compilation: passed in a local run on 2026-12-09.
+- Windows 11 PowerShell health checks: passed in a local run on 2026-12-09.
+- Backup and restoration: passed in a local run on 2026-12-09 using temporary validation storage.
+- Monitoring: /api/health returned actual memory/disk metrics and paper-trading status in a local run on 2026-12-09.
+- ARM: five-resource structure validated in a local run on 2026-12-09.
+- Terraform 1.17.3 with AzureRM 3.117.1: fmt-check, init-backend=false, and validate passed in a local run on 2026-12-09.
+- Azure CLI 2.94.1: verified without az login in a local run on 2026-12-09.
 - Bash/WSL and Docker Linux runtime: not validated because this Windows environment does not expose an operational WSL 2 distribution/engine.
 
 ## Hybrid Cloud Operations Dashboard
