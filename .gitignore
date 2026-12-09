@@ -11,6 +11,13 @@ __pycache__/
 *.tar.gz
 *.egg-info/
 .venv/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.zip
+screenshots/
+restore-test/
 .venv/
 .env
 *.pem

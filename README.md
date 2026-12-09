@@ -1,37 +1,31 @@
-# Crypto Turtle Bot
+# Azure Stack Hybrid Trading Platform
 
-A modular, production-oriented algorithmic cryptocurrency trading system with systematic strategies, regime detection, risk management, backtesting, and automated execution.
+An enterprise-oriented hybrid cloud and infrastructure automation portfolio project for the Accenture Technology Architect Associate target (ATCI-5781497-S2073563). The existing rule-based trading, backtesting and risk-management workload is retained as a paper-trading application; the new platform demonstrates Azure Stack Hub architecture, IaC, administration, security, monitoring and DevOps.
 
-## Disclaimer
-This is research and engineering software. No guaranteed profitability, fixed returns, or absolute capital protection claims are made. Use at your own risk.
+## Implemented
 
-## Overview
-Crypto Turtle Bot is a systematic quantitative trading framework engineered for reliable execution across CCXT-compatible cryptocurrency exchanges. It separates market data ingestion, feature engineering, regime detection, risk evaluation, and idempotent order execution into discrete, testable modules.
+- Azure Stack Hub-oriented ARM template for VNet, subnet, NSG, public IP, NIC and Linux VM.
+- Terraform scaffold limited to core resource types, with compatibility caveats and no automatic provider registration.
+- Docker Compose workflow, local dashboard, CI tests, health checks and backup/recovery scripts.
+- Bash Linux administration lab and PowerShell Windows administration lab, explicitly separating Windows 11 validation from Windows Server/AD evidence.
+- Architecture, deployment, security, monitoring, DR, troubleshooting, interview and resume documentation.
 
-## Features
-- **Exchange Abstraction:** Unified CCXT integration supporting Binance, Bybit, OKX, and other exchanges.
-- **Rigorous Risk Management:** Position sizing, stop-loss calculations, daily drawdown limits, and emergency kill-switches.
-- **Regime Detection:** Automated classification of market states (Trend Up, Trend Down, Range).
-- **Backtesting Engine:** Realistic performance simulation incorporating fees and slippage.
-- **Automated CI/CD & Testing:** Full pytest unit test suite and GitHub Actions workflow.
-- **Trend & Volatility Filters:** 200 EMA macro-trend alignment and ADX-based chop suppression ($ADX \ge 22$) to filter false breakouts during low-volatility ranges.
-- **Chandelier ATR Dynamic Trailing:** Ratchet stop-loss mechanisms driven by $2.5 \times ATR$ offsets trailing from highest/lowest trade marks to protect unrealized profits.
-- **Turtle Pyramiding Logic:** Automated multi-unit position scaling up to 3 units on favorable $0.5 \times ATR$ trends with baseline break-even risk adjustment.
-- **Funding Rate Guardrails:** Real-time derivative drag protection halting trades during extreme positive or negative funding environments.
-- **Circuit Breaker Automation:** Automated 24-hour trade pause upon encountering 3 consecutive stop-losses to mitigate adverse market regimes.
-- **Persistent State Storage:** ACID-compliant SQLite local database tracking active positions, execution states, and historical trade audits across container restarts.
-- **God-Level HTML Email Alerts:** Real-time, styled responsive email reporting covering trade fills, entry/exit metrics, duration, net PnL, and ROI.
-- **Dockerized Cloud Deployment:** Fully containerized architecture running 24/7 on AWS EC2 with automatic volume mounts and restart policies.
+## Local run
 
-## Architecture
-```mermaid
-graph TD
-    A[Market Data] --> B[Feature Engineering]
-    B --> C[Regime Detection]
-    C --> D[Strategy Engine]
-    D --> E[Signal Validation: EMA200 / ADX / Volume]
-    E --> F[Risk Engine: Funding & Circuit Breaker]
-    F --> G[Position Sizing & Pyramiding]
-    G --> H[Execution Engine]
-    H --> I[SQLite Persistence & Chandelier ATR Ratchet]
-    I --> J[Monitoring / SMTP HTML Audit Dispatch]
+```powershell
+py -m venv .venv
+.\\.venv\\Scripts\\Activate.ps1
+pip install -e .
+pytest -q
+python -m http.server 8080 --directory monitoring
+```
+
+The project constrains Pandas to `<3.0` and NumPy to `<2.3` for a reproducible Windows/Python 3.11 environment. The dashboard exposes actual local metrics at `/api/health`.
+
+Use paper trading or backtesting only. Do not add exchange keys to Git. Docker validation is `docker compose config`; an actual build requires Docker Desktop. The Dockerfile now builds the existing `scripts/run_bot.py` paper-trading entry point and does not reference nonexistent application paths.
+
+## Azure Stack boundary
+
+The ARM template is locally validated but not deployed from this workstation. Azure Stack Hub requires a target build, quota, registered resource providers, supported API profile, endpoint, credentials and approved marketplace images. See [AZURE_STACK_GUIDE.md](AZURE_STACK_GUIDE.md) and [JD_KEYWORD_MAPPING.md](JD_KEYWORD_MAPPING.md).
+
+The original modules under `src/trading_bot` remain the application domain: exchange abstraction, execution, backtesting, strategies, regime detection, risk and logging.
