@@ -27,4 +27,30 @@ jobs:
 
     - name: Run Unit Test Suite
       run: |
-        pytest
+        pytest -q
+
+    - name: Compile Python sources
+      run: |
+        python -m compileall -q src monitoring scripts
+
+    - name: Validate Bash scripts
+      run: |
+        bash -n scripts/health_check.sh scripts/backup.sh scripts/restore.sh
+
+    - name: Validate ARM template JSON
+      run: python -m json.tool infra/azurestack/azuredeploy.json > /dev/null
+
+    - name: Validate Docker Compose schema
+      run: docker compose config
+
+    - name: Validate Terraform
+      uses: hashicorp/setup-terraform@v3
+      with:
+        terraform_version: '1.17.3'
+
+    - name: Terraform format and validation
+      working-directory: infra/terraform
+      run: |
+        terraform fmt -check
+        terraform init -backend=false -input=false
+        terraform validate

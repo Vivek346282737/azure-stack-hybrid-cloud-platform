@@ -1,9 +1,8 @@
-# Security Policy
+# Security controls
 
-## Reporting Security Issues
-If you discover any security-related issues, please report them privately. Do not open public GitHub issues for sensitive vulnerabilities.
-
-## Secret Management & Credential Safety
-- Never commit .env, private keys (*.pem, *.key), or API secrets to version control.
-- Always use .env.example as a structural reference template.
-- If any credentials were ever committed historically, immediately revoke and rotate them on the respective exchange dashboard.
+- Paper trading only; no real exchange credentials or order path is enabled by default.
+- Secrets belong in environment-specific secret stores or CI secret variables; `.env` is ignored and `.env.example` contains placeholders only.
+- ARM secure parameters are used for passwords; never commit parameter values.
+- NSG allows SSH only as an explicit demo rule; restrict source CIDR before deployment.
+- Use RBAC with least privilege, separate operator and workload identities, rotate credentials, and audit deployments.
+- Run dependency and secret scans in CI. Treat infrastructure validation as a release gate.

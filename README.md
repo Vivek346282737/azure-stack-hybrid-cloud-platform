@@ -1,37 +1,66 @@
-# Crypto Turtle Bot
-
-A modular, production-oriented algorithmic cryptocurrency trading system with systematic strategies, regime detection, risk management, backtesting, and automated execution.
-
-## Disclaimer
-This is research and engineering software. No guaranteed profitability, fixed returns, or absolute capital protection claims are made. Use at your own risk.
+# Azure Stack Hybrid Cloud & Infrastructure Automation Platform
 
 ## Overview
-Crypto Turtle Bot is a systematic quantitative trading framework engineered for reliable execution across CCXT-compatible cryptocurrency exchanges. It separates market data ingestion, feature engineering, regime detection, risk evaluation, and idempotent order execution into discrete, testable modules.
 
-## Features
-- **Exchange Abstraction:** Unified CCXT integration supporting Binance, Bybit, OKX, and other exchanges.
-- **Rigorous Risk Management:** Position sizing, stop-loss calculations, daily drawdown limits, and emergency kill-switches.
-- **Regime Detection:** Automated classification of market states (Trend Up, Trend Down, Range).
-- **Backtesting Engine:** Realistic performance simulation incorporating fees and slippage.
-- **Automated CI/CD & Testing:** Full pytest unit test suite and GitHub Actions workflow.
-- **Trend & Volatility Filters:** 200 EMA macro-trend alignment and ADX-based chop suppression ($ADX \ge 22$) to filter false breakouts during low-volatility ranges.
-- **Chandelier ATR Dynamic Trailing:** Ratchet stop-loss mechanisms driven by $2.5 \times ATR$ offsets trailing from highest/lowest trade marks to protect unrealized profits.
-- **Turtle Pyramiding Logic:** Automated multi-unit position scaling up to 3 units on favorable $0.5 \times ATR$ trends with baseline break-even risk adjustment.
-- **Funding Rate Guardrails:** Real-time derivative drag protection halting trades during extreme positive or negative funding environments.
-- **Circuit Breaker Automation:** Automated 24-hour trade pause upon encountering 3 consecutive stop-losses to mitigate adverse market regimes.
-- **Persistent State Storage:** ACID-compliant SQLite local database tracking active positions, execution states, and historical trade audits across container restarts.
-- **God-Level HTML Email Alerts:** Real-time, styled responsive email reporting covering trade fills, entry/exit metrics, duration, net PnL, and ROI.
-- **Dockerized Cloud Deployment:** Fully containerized architecture running 24/7 on AWS EC2 with automatic volume mounts and restart policies.
+This project uses an existing rule-based trading/backtesting application as a safe, paper-trading workload for demonstrating Technology Architecture, Azure Stack Hub-oriented infrastructure, hybrid-cloud design, system administration, monitoring, security, and DevOps. It is targeted specifically to the Accenture Technology Architect Associate posting, Job ID ATCI-5781497-S2073563.
 
 ## Architecture
+
 ```mermaid
-graph TD
-    A[Market Data] --> B[Feature Engineering]
-    B --> C[Regime Detection]
-    C --> D[Strategy Engine]
-    D --> E[Signal Validation: EMA200 / ADX / Volume]
-    E --> F[Risk Engine: Funding & Circuit Breaker]
-    F --> G[Position Sizing & Pyramiding]
-    G --> H[Execution Engine]
-    H --> I[SQLite Persistence & Chandelier ATR Ratchet]
-    I --> J[Monitoring / SMTP HTML Audit Dispatch]
+flowchart LR
+  App[Paper-trading application] --> CI[GitHub Actions]
+  CI --> IaC[ARM + Terraform validation]
+  IaC --> Hub[Azure Stack Hub ARM endpoint]
+  Hub --> Net[VNet / subnet / NSG]
+  Net --> VM[Linux VM workload]
+  App --> Obs[Local monitoring API/dashboard]
+  App --> DR[Backup / restore]
+  Admin[PowerShell + Bash administration] --> Obs
+```
+
+The ARM definition models a resource group workload with a virtual network, application subnet, network security group, public IP, NIC, and Linux VM. Terraform expresses the core resource-group/VNet/subnet foundation. IAM/RBAC, API profiles, capacity planning, high availability, load balancing, recovery objectives, and lifecycle operations are documented for a real Hub/ASDK engagement; no Azure Stack deployment is claimed.
+
+## Technology stack
+
+Python 3.11, pytest, Pandas/NumPy, CCXT paper-trading adapter, Dockerfile, Docker Compose, Terraform 1.17.3, AzureRM provider 3.117.1, ARM JSON, PowerShell, Bash, GitHub Actions, and a dependency-free Python monitoring server.
+
+## Implemented components
+
+- `src/trading_bot/`: preserved trading, backtesting, strategy, risk, execution, exchange, regime, and logging workload.
+- `infra/azurestack/`: Azure Stack Hub-oriented ARM template, secure password parameter, VNet/subnet/NSG/NIC/public IP/VM definitions, and API-profile guidance.
+- `infra/terraform/`: validated Terraform foundation with provider lock file; no apply configuration or credentials.
+- `scripts/`: PowerShell and Bash health, backup, and restore automation.
+- `monitoring/`: local dashboard and `/api/health` endpoint with actual local memory/disk metrics; Azure Stack status remains `not_connected_local_simulation`.
+- `.github/workflows/ci.yml`: Python tests, compilation, Bash syntax, ARM JSON, Terraform validation, and Compose schema checks in CI.
+- Documentation: architecture, Azure Stack, deployment, security, monitoring, disaster recovery, troubleshooting, JD mapping, resume bullets, and interview preparation.
+
+## Local setup
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -e .
+pip install pytest
+pytest -q
+python monitoring/server.py --port 8080
+```
+
+The project uses Pandas `<3.0` and NumPy `<2.3` for reproducible Windows/Python 3.11 installation. Use `TRADING_MODE=paper`; never add exchange credentials to Git.
+
+## Validation evidence
+
+- Python: 17 tests passed.
+- Python compilation: passed.
+- Windows 11 PowerShell health checks: passed for OS, disk, Event Log, and Firewall.
+- Backup and restoration: passed locally using temporary validation storage.
+- Monitoring: `/api/health` returned actual memory/disk metrics and paper-trading status.
+- ARM: five-resource structure validated locally.
+- Terraform 1.17.3 with AzureRM 3.117.1: `fmt -check`, `init -backend=false`, and `validate` passed.
+- Azure CLI 2.94.1: verified without `az login`.
+- Bash/WSL and Docker Linux runtime: not validated because this Windows environment does not expose an operational WSL 2 distribution/engine.
+
+## Honest boundaries
+
+The repository contains Azure Stack-compatible definitions and operational guidance, not evidence of a live Azure Stack Hub deployment. Windows 11 testing is not Windows Server testing. Bash scripts are implemented and statically reviewed but not runtime-tested in WSL. Docker Desktop is installed, but Docker Compose build/runtime/network/restart tests remain blocked by the unavailable WSL-backed Linux engine. No paid cloud resources, Azure authentication, or real trades were used.
+
+See [TEST_REPORT.md](TEST_REPORT.md), [JD_KEYWORD_MAPPING.md](JD_KEYWORD_MAPPING.md), and [SECURITY.md](SECURITY.md) for the evidence matrix and limitations.
