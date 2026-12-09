@@ -21,6 +21,30 @@ Azure Stack-oriented hybrid infrastructure architecture and automation project u
 
 This project uses an existing rule-based trading/backtesting application as a safe, paper-trading workload for demonstrating Technology Architecture, Azure Stack Hub-oriented infrastructure, hybrid-cloud design, system administration, monitoring, security, and DevOps. It is targeted specifically to the Accenture Technology Architect Associate posting, Job ID ATCI-5781497-S2073563.
 
+## Project summary
+
+Terraform and ARM templates define Azure Stack Hub-oriented VNet, subnet, NSG, NIC, and Linux VM resources for a paper-trading application workload. The application remains a safe demonstration workload for the infrastructure platform.
+
+## Status
+
+Locally validated through the project test suite and GitHub Actions CI. The infrastructure has not been deployed to a live Azure Stack Hub.
+
+## Validated by CI
+
+The workflow in `.github/workflows/ci.yml` runs these checks:
+
+- `pytest -q`
+- Bash syntax validation with `bash -n`
+- ARM template JSON validation
+- `docker compose config`
+- Terraform `fmt -check`, `init -backend=false`, and `validate`
+
+## Not yet done
+
+- Live Azure Stack Hub deployment.
+- Load or performance testing.
+- A tested disaster recovery restore in a live infrastructure environment.
+
 ## Architecture
 
 ```mermaid
@@ -92,7 +116,7 @@ Run `python monitoring/server.py --port 8080` and open `http://localhost:8080/`.
 | DevOps | Git, GitHub Actions, Docker configuration, CI validation |
 | Application | Python, pytest, paper-trading workload |
 
-## Project structure
+## Repository structure
 
 ```text
 infra/azurestack    Azure Stack Hub-oriented ARM definitions
