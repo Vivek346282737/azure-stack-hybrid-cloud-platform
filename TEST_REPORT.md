@@ -16,6 +16,6 @@ Results are generated from commands actually run in this workspace. Tests cover 
 | Terraform 1.17.3 `fmt -check`, `init -backend=false`, `validate` | PASS; AzureRM v3.117.1 provider initialized and configuration validated |
 | Bash syntax/execution | BLOCKED: WSL is not installed and Bash is unavailable |
 
-Docker Desktop, Docker Compose, WSL 2/Ubuntu/Bash, and Azure CLI were not installed. Docker Desktop and WSL require administrator approval and may require a restart; Azure CLI's per-user winget installation was unavailable on this machine. Terraform was installed successfully per-user.
+Terraform 1.17.3 and Azure CLI 2.94.1 are installed. Azure CLI was verified directly from `C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin\az.cmd`; no `az login` was performed, and `az account show` correctly reported that authentication is not configured. Docker Desktop installation reached its administrator/UAC boundary and was stopped without changing project data. WSL reported that it is not installed. Docker Desktop, WSL 2, Ubuntu, Bash, Docker Compose runtime testing, and Linux-host execution therefore remain blocked pending administrator approval and possibly a restart.
 
 The previous broken environment was preserved outside the repository at `%TEMP%\trading_bot_validation\venv-broken-20261209-103403`. No cloud resources or real trades were used.

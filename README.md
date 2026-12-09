@@ -22,6 +22,8 @@ python -m http.server 8080 --directory monitoring
 
 The project constrains Pandas to `<3.0` and NumPy to `<2.3` for a reproducible Windows/Python 3.11 environment. The dashboard exposes actual local metrics at `/api/health`.
 
+Terraform 1.17.3 and Azure CLI 2.94.1 are installed locally. Azure CLI is intentionally not authenticated. Docker Desktop and WSL 2 require administrator approval on this Windows installation.
+
 Use paper trading or backtesting only. Do not add exchange keys to Git. Docker validation is `docker compose config`; an actual build requires Docker Desktop. The Dockerfile now builds the existing `scripts/run_bot.py` paper-trading entry point and does not reference nonexistent application paths.
 
 ## Azure Stack boundary
