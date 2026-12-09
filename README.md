@@ -1,5 +1,22 @@
 # Azure Stack Hybrid Cloud & Infrastructure Automation Platform
 
+![CI](https://github.com/Vivek346282737/azure-stack-hybrid-cloud-platform/actions/workflows/ci.yml/badge.svg)
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![Terraform](https://img.shields.io/badge/Terraform-validated-844FBA)
+![Azure Stack](https://img.shields.io/badge/Azure%20Stack-Hub--oriented-0078D4)
+![Tests](https://img.shields.io/badge/tests-17%20passed-2ea44f)
+
+Azure Stack-oriented hybrid infrastructure architecture and automation project using a safe paper-trading application as the demonstration workload.
+
+## What this project demonstrates
+
+- Azure Stack Hub-oriented hybrid cloud and Technology Architecture design.
+- Terraform + ARM Infrastructure as Code for VNet, subnet, NSG, NIC, public IP, and VM resources.
+- PowerShell administration automation and Linux/Bash administration tooling.
+- Local monitoring and health API with actual host metrics.
+- Backup/recovery, security/governance, troubleshooting, and CI/CD validation.
+- A paper-trading workload kept safe and separate from the platform identity.
+
 ## Overview
 
 This project uses an existing rule-based trading/backtesting application as a safe, paper-trading workload for demonstrating Technology Architecture, Azure Stack Hub-oriented infrastructure, hybrid-cloud design, system administration, monitoring, security, and DevOps. It is targeted specifically to the Accenture Technology Architect Associate posting, Job ID ATCI-5781497-S2073563.
@@ -58,6 +75,38 @@ The project uses Pandas `<3.0` and NumPy `<2.3` for reproducible Windows/Python 
 - Terraform 1.17.3 with AzureRM 3.117.1: `fmt -check`, `init -backend=false`, and `validate` passed.
 - Azure CLI 2.94.1: verified without `az login`.
 - Bash/WSL and Docker Linux runtime: not validated because this Windows environment does not expose an operational WSL 2 distribution/engine.
+
+## Hybrid Cloud Operations Dashboard
+
+Run `python monitoring/server.py --port 8080` and open `http://localhost:8080/`. The dashboard exposes CPU, memory, disk, application health, infrastructure validation states, Terraform/ARM/Azure CLI status, administration status, backup/recovery, security/governance, and workload status. Azure Stack remains explicitly shown as not connected; no screenshot is included because no safe repository screenshot artifact was generated.
+
+## Technology stack
+
+| Area | Technologies |
+|---|---|
+| Cloud / architecture | Azure Stack Hub, hybrid cloud, Azure CLI |
+| Infrastructure as Code | Terraform, AzureRM, ARM templates |
+| Administration | PowerShell, Bash/Linux tooling, Windows administration concepts |
+| Networking | VNet, subnet, NSG, public IP, NIC, VM |
+| Operations | Monitoring, backup, recovery, troubleshooting, security |
+| DevOps | Git, GitHub Actions, Docker configuration, CI validation |
+| Application | Python, pytest, paper-trading workload |
+
+## Project structure
+
+```text
+infra/azurestack    Azure Stack Hub-oriented ARM definitions
+infra/terraform     Terraform foundation and provider lock
+monitoring          Local dashboard and /api/health server
+scripts             PowerShell/Bash health, backup, and restore tooling
+src/trading_bot     Application workload: trading, backtesting, risk, execution
+tests               Unit and infrastructure/monitoring tests
+.github/workflows   Safe CI validation workflow
+```
+
+## Documentation
+
+[Architecture](ARCHITECTURE.md) · [Azure Stack guide](AZURE_STACK_GUIDE.md) · [Deployment](DEPLOYMENT_GUIDE.md) · [Security](SECURITY.md) · [Monitoring](MONITORING.md) · [Disaster recovery](DISASTER_RECOVERY.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Linux administration](LINUX_ADMINISTRATION.md) · [Windows administration](WINDOWS_SERVER_ADMINISTRATION.md) · [Test report](TEST_REPORT.md) · [JD mapping](JD_KEYWORD_MAPPING.md) · [Interview preparation](INTERVIEW_PREPARATION.md)
 
 ## Honest boundaries
 
