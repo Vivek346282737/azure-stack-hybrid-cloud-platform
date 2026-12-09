@@ -24,6 +24,7 @@ Current tool state after the installation attempt:
 - Docker Desktop 4.102.0 is installed.
 - Docker executable is present at the official installation path.
 - Docker Desktop Linux engine cannot start because WSL 2 is not installed.
-- WSL still reports that it is not installed.
+- WSL command is installed, but WSL reports virtualization is not enabled and no Ubuntu distribution is installed.
+- An elevated `dism`/`wsl --install -d Ubuntu` attempt was triggered, but the state did not change; a Windows administrator must enable Virtual Machine Platform and firmware virtualization, then restart.
 
-Next action: approve the elevated WSL installation prompt and restart Windows if requested. After resuming, run the WSL status/list commands, start Docker Desktop, and continue Docker/Ubuntu validation. Do not repeat Python, Terraform, Azure CLI, ARM, or completed application tests unless final verification requires it.
+Next action after administrator/firmware configuration and restart: run `wsl --status`, `wsl --list --verbose`, install/initialize Ubuntu if needed, start Docker Desktop, and continue Docker/Ubuntu validation. Do not repeat Python, Terraform, Azure CLI, ARM, or completed application tests unless final verification requires it.
