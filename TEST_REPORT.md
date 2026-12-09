@@ -1,21 +1,40 @@
-# Test report
+# Final validation report
 
-Results are generated from commands actually run in this workspace. Tests cover the existing trading behavior plus ARM JSON structure, paper-trading defaults, and artifact presence. ARM deployment, live Azure Stack API calls, Terraform apply, Linux host execution, Windows Server/AD, Docker daemon execution, and failover remain environment-dependent unless explicitly marked below.
+Evidence is limited to commands actually executed in the current Windows workspace. No cloud resources, Azure authentication, or real trades were used.
 
-| Command | Result |
+## A. Verified / passed locally
+
+| Area | Evidence |
 |---|---|
-| `py -3.11 -m venv .venv` + `pip install -e . pytest` | PASS; fresh environment created and dependencies installed |
-| `.venv\Scripts\python -m pytest -q` | PASS: 16 passed in 2.98s |
-| PowerShell ARM JSON validation | PASS: 5 resources and string output validated |
-| `scripts/health_check.ps1` | PASS: OS, disk capacity, Event Log, Windows Firewall |
-| `scripts/backup.ps1` | PASS: timestamped ZIP created and moved to temporary validation storage |
-| Monitoring dashboard | PASS: Python HTTP server returned HTTP 200 for `/index.html`; expected dashboard content present |
-| Monitoring API | PASS: `/api/health` returned memory 79.0%, disk 68.77%, paper mode true, and explicit local Azure Stack simulation status |
-| Backup restoration | PASS: ZIP restored into a temporary directory and produced 1 file |
-| `docker compose config` | BLOCKED: Docker CLI not installed |
-| Terraform 1.17.3 `fmt -check`, `init -backend=false`, `validate` | PASS; AzureRM v3.117.1 provider initialized and configuration validated |
-| Bash syntax/execution | BLOCKED: WSL is not installed and Bash is unavailable |
+| Python application and infrastructure tests | `pytest -q`: 17 passed |
+| Python compilation | `py_compile` passed for monitoring server and bot entry point |
+| Windows 11 administration | PowerShell health check passed: OS, disk capacity, Event Log, Firewall |
+| Monitoring | Local dashboard and `/api/health` tested; actual memory and disk metrics returned; paper mode true |
+| Backup/recovery | PowerShell backup created a ZIP; restore expanded it into temporary storage and produced files |
+| ARM structure | PowerShell JSON validation found five resources and a string resource-group output |
+| Terraform | Terraform 1.17.3 `fmt -check`, `init -backend=false`, and `validate` passed; AzureRM 3.117.1 initialized |
+| Azure CLI | Azure CLI 2.94.1 `version` passed; `az account show` correctly required login, which was not performed |
+| Repository hygiene | `git diff --check` passed; secrets and generated directories are ignored |
 
-Terraform 1.17.3 and Azure CLI 2.94.1 are installed. Azure CLI was verified directly from `C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin\az.cmd`; no `az login` was performed, and `az account show` correctly reported that authentication is not configured. Docker Desktop installation reached its administrator/UAC boundary and was stopped without changing project data. WSL reported that it is not installed. Docker Desktop, WSL 2, Ubuntu, Bash, Docker Compose runtime testing, and Linux-host execution therefore remain blocked pending administrator approval and possibly a restart.
+## B. Configuration validated only
 
-The previous broken environment was preserved outside the repository at `%TEMP%\trading_bot_validation\venv-broken-20261209-103403`. No cloud resources or real trades were used.
+- Azure Stack Hub ARM definitions for VNet, subnet, NSG, public IP, NIC, and Linux VM.
+- Terraform resource-group/VNet/subnet foundation.
+- Dockerfile path and entry-point review.
+- Docker Compose structure and health-check intent.
+- GitHub Actions workflow syntax/content review.
+- Azure Stack API-profile and resource-provider guidance.
+
+## C. Implemented but runtime validation blocked by local environment
+
+- Bash/Linux scripts: implemented and statically reviewed; WSL reports no operational Ubuntu distribution and virtualization is unavailable in the current execution environment.
+- Docker Desktop: installed, but the WSL-backed Linux engine does not return a Docker Server section; Compose build, runtime, networking, logs, health, restart, and shutdown were not claimed.
+- Windows Server/Active Directory: PowerShell was executed on Windows 11 only; no Windows Server or AD deployment is claimed.
+
+## D. Requires a real Azure Stack Hub environment
+
+Live ARM/Terraform deployment, RBAC assignment, resource-provider registration, API-profile confirmation against a Hub build, quota/capacity measurements, load balancing, high availability, Azure monitoring integration, cross-site disaster recovery, and failover testing.
+
+## Security and safety
+
+`.env`, keys, Terraform state, logs, archives, virtual environments, caches, and screenshots are excluded by `.gitignore`. ARM passwords use `secureString` parameters and examples contain placeholders only. The workload remains paper-trading-only.

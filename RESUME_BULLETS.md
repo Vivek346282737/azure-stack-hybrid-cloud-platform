@@ -1,6 +1,12 @@
-# Evidence-based resume bullets
+# Azure Stack Hybrid Cloud & Infrastructure Automation Platform
 
-- Designed an Azure Stack Hub-oriented hybrid cloud architecture for a paper-trading workload, using ARM templates, VNet/subnet/NSG segmentation, VM deployment configuration, API-profile compatibility guidance, and lifecycle runbooks.
-- Implemented infrastructure automation with Terraform scaffolding, Docker Compose, GitHub Actions validation, Bash and PowerShell health checks, backup automation, and rollback-oriented deployment documentation; locally verified ARM structure and PowerShell health/backup behavior.
-- Applied Linux and Microsoft Windows Server administration concepts through portable health-check, backup, SSH, Event Log, firewall, monitoring, security, and recovery labs, clearly separating desktop validation from Server evidence; Windows 11 checks passed while Linux execution remains environment-blocked.
-- Documented performance, capability, scalability, troubleshooting, problem solving, architecture decisions, and implementation limitations for an Accenture Technology Architect Associate target.
+Target: Accenture Technology Architect Associate, ATCI-5781497-S2073563
+
+Technology stack: Azure Stack Hub-oriented ARM, Terraform/AzureRM, Python, PowerShell, Bash, Docker/Compose configuration, GitHub Actions, networking, monitoring, backup/recovery, and security documentation.
+
+- Designed an Azure Stack Hub-oriented hybrid-cloud architecture for a paper-trading workload, using ARM definitions for VNet, subnet, NSG, public IP, NIC, and Linux VM resources; validated the five-resource template locally without claiming deployment.
+- Implemented Infrastructure as Code with Terraform and AzureRM, GitHub Actions validation, PowerShell administration, Bash administration tooling, Docker/Compose configuration, and lifecycle runbooks; Terraform `fmt`, `init`, and `validate` passed locally.
+- Built a dependency-free monitoring API/dashboard with actual local memory/disk metrics, paper-trading status, backup/restore automation, and explicit `not_connected_local_simulation` Azure Stack status; Python and PowerShell validation passed.
+- Preserved and tested the trading/backtesting/risk workload with 17 passing Python tests while documenting Linux/Windows Server, scalability, security, troubleshooting, disaster recovery, and real-Hub limitations for the Accenture target role.
+
+These bullets describe a portfolio implementation, not professional experience or production Azure Stack deployment.

@@ -2,7 +2,7 @@
 
 ## Local
 
-Create a virtual environment, install the package with `pip install -e .`, then run `pytest -q`. Start the dashboard with `python -m http.server 8080 --directory monitoring`. Docker users can run `docker compose config` and `docker compose up --build`.
+Create a virtual environment, install the package with `pip install -e .`, then run `pytest -q`. Start the dashboard with `python monitoring/server.py --port 8080`. Docker users can run `docker compose config` and, when a WSL-backed Docker engine is available, `docker compose up --build`.
 
 ## Azure Stack Hub
 

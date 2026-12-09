@@ -8,4 +8,4 @@
 
 **How do you troubleshoot?** Start with health signals and deployment operations, isolate network/identity/quota/configuration causes, preserve evidence, roll back to IaC, then document root cause and corrective action.
 
-**What is proven locally?** Python trading tests, JSON/IaC structural validation, dashboard artifact, and script presence/syntax where supported. A Windows desktop is not evidence of Windows Server or Azure Stack Hub execution.
+**What is proven locally?** Seventeen Python tests, Python compilation, ARM structure, Terraform validation, Windows 11 PowerShell checks, monitoring API metrics, and backup/restore. Bash is statically reviewed but not runtime-tested; a Windows desktop is not evidence of Windows Server, Docker Linux runtime, or Azure Stack Hub execution.

@@ -1,18 +1,32 @@
-# Hybrid Cloud Technology Architecture
+# Technology Architecture
 
 ```mermaid
 flowchart LR
-  User[Operator] --> CI[GitHub Actions]
-  CI --> Validate[Lint / tests / IaC validation]
-  Validate --> ARM[ARM or Terraform]
-  ARM --> Hub[Azure Stack Hub ARM endpoint]
-  Hub --> Net[VNet + subnet + NSG]
-  Net --> VM[Linux workload VM]
-  VM --> App[Paper trading workload]
-  App --> Logs[Centralized local logs]
-  Logs --> Dash[Monitoring dashboard]
+  User[Operator / support team] --> CI[GitHub Actions]
+  CI --> Test[Python / Bash / ARM / Terraform checks]
+  Test --> IaC[ARM + Terraform]
+  IaC --> Hub[Azure Stack Hub ARM endpoint]
+  Hub --> RG[Resource group]
+  RG --> VNet[VNet 10.20.0.0/16]
+  VNet --> Subnet[Application subnet 10.20.1.0/24]
+  Subnet --> NSG[NSG: explicit SSH rule]
+  Subnet --> NIC[NIC + public IP]
+  NIC --> VM[Linux VM workload]
+  VM --> App[Paper-trading application]
+  App --> Monitor[Local health API/dashboard]
+  App --> Backup[Backup / restore workflow]
 ```
 
-The platform treats the trading application as a non-financial, paper-trading workload. The architecture separates application behavior from infrastructure lifecycle management and keeps cloud-specific APIs behind ARM/IaC boundaries. Azure Stack Hub is the primary target; public Azure is a comparison environment only.
+## Design
 
-Design decisions: least-privilege RBAC, private subnets by default, explicit NSG rules, stable API profiles, immutable containers, health checks, backups, and documented rollback. High availability and load balancing are represented in the design backlog but are not falsely claimed as deployed locally.
+The trading/backtesting code is the application workload. Infrastructure automation provisions the boundary around it: resource group, compute, storage-backed OS disk, networking, security rules, and lifecycle artifacts. ARM is the Azure Stack Hub-oriented deployment contract; Terraform expresses the core hybrid-cloud foundation and is validated without apply.
+
+Azure Stack Hub is treated as a hybrid-cloud target whose API surface depends on the Hub build, resource-provider registration, quota, marketplace image, and compatible API profile. IAM/RBAC should use separate operator and workload identities with least privilege. The current template uses a secure password parameter but its demo SSH rule must be restricted before any real deployment.
+
+## Reliability and operations
+
+Capacity planning starts with VM sizing, subnet address space, disk utilization, memory utilization, and workload growth. Horizontal scale, load balancing, high availability, and cross-site disaster recovery are architecture options requiring a real Hub/ASDK and operator-approved topology; they are not locally deployed claims. Monitoring uses a dependency-free local API with actual host metrics and an explicit `not_connected_local_simulation` Azure Stack state. Backup and restore scripts protect research data and are locally verified on Windows.
+
+## Administration and security
+
+PowerShell covers locally testable Windows 11 health checks; the documentation distinguishes Windows Server/AD exercises from desktop evidence. Bash scripts cover Linux administration patterns and are statically reviewed because WSL is unavailable in the current environment. CI validates code and IaC without credentials. Troubleshooting follows detect, isolate, contain, recover, validate, and document root cause.

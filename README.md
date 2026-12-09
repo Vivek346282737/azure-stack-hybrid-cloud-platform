@@ -1,33 +1,66 @@
-# Azure Stack Hybrid Trading Platform
+# Azure Stack Hybrid Cloud & Infrastructure Automation Platform
 
-An enterprise-oriented hybrid cloud and infrastructure automation portfolio project for the Accenture Technology Architect Associate target (ATCI-5781497-S2073563). The existing rule-based trading, backtesting and risk-management workload is retained as a paper-trading application; the new platform demonstrates Azure Stack Hub architecture, IaC, administration, security, monitoring and DevOps.
+## Overview
 
-## Implemented
+This project uses an existing rule-based trading/backtesting application as a safe, paper-trading workload for demonstrating Technology Architecture, Azure Stack Hub-oriented infrastructure, hybrid-cloud design, system administration, monitoring, security, and DevOps. It is targeted specifically to the Accenture Technology Architect Associate posting, Job ID ATCI-5781497-S2073563.
 
-- Azure Stack Hub-oriented ARM template for VNet, subnet, NSG, public IP, NIC and Linux VM.
-- Terraform scaffold limited to core resource types, with compatibility caveats and no automatic provider registration.
-- Docker Compose workflow, local dashboard, CI tests, health checks and backup/recovery scripts.
-- Bash Linux administration lab and PowerShell Windows administration lab, explicitly separating Windows 11 validation from Windows Server/AD evidence.
-- Architecture, deployment, security, monitoring, DR, troubleshooting, interview and resume documentation.
+## Architecture
 
-## Local run
-
-```powershell
-py -m venv .venv
-.\\.venv\\Scripts\\Activate.ps1
-pip install -e .
-pytest -q
-python -m http.server 8080 --directory monitoring
+```mermaid
+flowchart LR
+  App[Paper-trading application] --> CI[GitHub Actions]
+  CI --> IaC[ARM + Terraform validation]
+  IaC --> Hub[Azure Stack Hub ARM endpoint]
+  Hub --> Net[VNet / subnet / NSG]
+  Net --> VM[Linux VM workload]
+  App --> Obs[Local monitoring API/dashboard]
+  App --> DR[Backup / restore]
+  Admin[PowerShell + Bash administration] --> Obs
 ```
 
-The project constrains Pandas to `<3.0` and NumPy to `<2.3` for a reproducible Windows/Python 3.11 environment. The dashboard exposes actual local metrics at `/api/health`.
+The ARM definition models a resource group workload with a virtual network, application subnet, network security group, public IP, NIC, and Linux VM. Terraform expresses the core resource-group/VNet/subnet foundation. IAM/RBAC, API profiles, capacity planning, high availability, load balancing, recovery objectives, and lifecycle operations are documented for a real Hub/ASDK engagement; no Azure Stack deployment is claimed.
 
-Terraform 1.17.3 and Azure CLI 2.94.1 are installed locally. Azure CLI is intentionally not authenticated. Docker Desktop and WSL 2 require administrator approval on this Windows installation.
+## Technology stack
 
-Use paper trading or backtesting only. Do not add exchange keys to Git. Docker validation is `docker compose config`; an actual build requires Docker Desktop. The Dockerfile now builds the existing `scripts/run_bot.py` paper-trading entry point and does not reference nonexistent application paths.
+Python 3.11, pytest, Pandas/NumPy, CCXT paper-trading adapter, Dockerfile, Docker Compose, Terraform 1.17.3, AzureRM provider 3.117.1, ARM JSON, PowerShell, Bash, GitHub Actions, and a dependency-free Python monitoring server.
 
-## Azure Stack boundary
+## Implemented components
 
-The ARM template is locally validated but not deployed from this workstation. Azure Stack Hub requires a target build, quota, registered resource providers, supported API profile, endpoint, credentials and approved marketplace images. See [AZURE_STACK_GUIDE.md](AZURE_STACK_GUIDE.md) and [JD_KEYWORD_MAPPING.md](JD_KEYWORD_MAPPING.md).
+- `src/trading_bot/`: preserved trading, backtesting, strategy, risk, execution, exchange, regime, and logging workload.
+- `infra/azurestack/`: Azure Stack Hub-oriented ARM template, secure password parameter, VNet/subnet/NSG/NIC/public IP/VM definitions, and API-profile guidance.
+- `infra/terraform/`: validated Terraform foundation with provider lock file; no apply configuration or credentials.
+- `scripts/`: PowerShell and Bash health, backup, and restore automation.
+- `monitoring/`: local dashboard and `/api/health` endpoint with actual local memory/disk metrics; Azure Stack status remains `not_connected_local_simulation`.
+- `.github/workflows/ci.yml`: Python tests, compilation, Bash syntax, ARM JSON, Terraform validation, and Compose schema checks in CI.
+- Documentation: architecture, Azure Stack, deployment, security, monitoring, disaster recovery, troubleshooting, JD mapping, resume bullets, and interview preparation.
 
-The original modules under `src/trading_bot` remain the application domain: exchange abstraction, execution, backtesting, strategies, regime detection, risk and logging.
+## Local setup
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -e .
+pip install pytest
+pytest -q
+python monitoring/server.py --port 8080
+```
+
+The project uses Pandas `<3.0` and NumPy `<2.3` for reproducible Windows/Python 3.11 installation. Use `TRADING_MODE=paper`; never add exchange credentials to Git.
+
+## Validation evidence
+
+- Python: 17 tests passed.
+- Python compilation: passed.
+- Windows 11 PowerShell health checks: passed for OS, disk, Event Log, and Firewall.
+- Backup and restoration: passed locally using temporary validation storage.
+- Monitoring: `/api/health` returned actual memory/disk metrics and paper-trading status.
+- ARM: five-resource structure validated locally.
+- Terraform 1.17.3 with AzureRM 3.117.1: `fmt -check`, `init -backend=false`, and `validate` passed.
+- Azure CLI 2.94.1: verified without `az login`.
+- Bash/WSL and Docker Linux runtime: not validated because this Windows environment does not expose an operational WSL 2 distribution/engine.
+
+## Honest boundaries
+
+The repository contains Azure Stack-compatible definitions and operational guidance, not evidence of a live Azure Stack Hub deployment. Windows 11 testing is not Windows Server testing. Bash scripts are implemented and statically reviewed but not runtime-tested in WSL. Docker Desktop is installed, but Docker Compose build/runtime/network/restart tests remain blocked by the unavailable WSL-backed Linux engine. No paid cloud resources, Azure authentication, or real trades were used.
+
+See [TEST_REPORT.md](TEST_REPORT.md), [JD_KEYWORD_MAPPING.md](JD_KEYWORD_MAPPING.md), and [SECURITY.md](SECURITY.md) for the evidence matrix and limitations.
