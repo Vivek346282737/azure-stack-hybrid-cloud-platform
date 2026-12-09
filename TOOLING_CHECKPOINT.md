@@ -28,4 +28,11 @@ Current tool state after the installation attempt:
 - `wsl --install -d Ubuntu` completed with Windows reporting that changes will not be effective until reboot.
 - Ubuntu is not yet initialized; no Linux validation has been performed.
 
-Next action after the required reboot: run `wsl --status`, `wsl --list --verbose`, complete Ubuntu first-run username/password setup if prompted, start Docker Desktop, and continue Docker/Ubuntu validation. Do not repeat Python, Terraform, Azure CLI, ARM, or completed application tests unless final verification requires it.
+Post-restart verification on the resumed session still reports:
+
+- WSL 2 cannot start because virtualization is not enabled.
+- No Ubuntu distribution is installed.
+- Docker Desktop processes are present, but the Docker engine does not respond to `docker version`.
+- The non-WSL final suite remains healthy: 17 Python tests passed, PowerShell health checks passed, Terraform fmt/init/validate passed, ARM resource validation reported 5 resources, and Azure CLI 2.94.1 was verified without login.
+
+The remaining Linux/Docker validation is blocked by the machine state, not by the repository. Do not claim WSL or Docker runtime evidence until `wsl --list --verbose` shows Ubuntu version 2 and `docker version` shows a Server section.
