@@ -15,8 +15,10 @@ def test_health_endpoint_exposes_real_local_metrics():
             payload = json.load(response)
         assert 0 <= payload['memory_percent'] <= 100
         assert 0 <= payload['disk_percent'] <= 100
+        assert payload['cpu_percent'] is None or 0 <= payload['cpu_percent'] <= 100
         assert payload['paper_trading'] is True
         assert payload['azure_stack_status'] == 'not_connected_local_simulation'
+        assert payload['validation']['docker_runtime'].startswith('not_tested')
     finally:
         server.shutdown()
         thread.join(timeout=2)

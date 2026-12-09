@@ -10,6 +10,7 @@ Evidence is limited to commands actually executed in the current Windows workspa
 | Python compilation | `py_compile` passed for monitoring server and bot entry point |
 | Windows 11 administration | PowerShell health check passed: OS, disk capacity, Event Log, Firewall |
 | Monitoring | Local dashboard and `/api/health` tested; actual memory and disk metrics returned; paper mode true |
+| CPU monitoring | `/api/health` now uses Windows `GetSystemTimes` or Linux `/proc/stat` short-interval sampling; unavailable is reported explicitly rather than fabricated |
 | Backup/recovery | PowerShell backup created a ZIP; restore expanded it into temporary storage and produced files |
 | ARM structure | PowerShell JSON validation found five resources and a string resource-group output |
 | Terraform | Terraform 1.17.3 `fmt -check`, `init -backend=false`, and `validate` passed; AzureRM 3.117.1 initialized |
